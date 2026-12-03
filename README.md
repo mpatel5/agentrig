@@ -1,5 +1,7 @@
 # agentrig
 
+[![ci](https://github.com/mpatel5/agentrig/actions/workflows/ci.yml/badge.svg)](https://github.com/mpatel5/agentrig/actions/workflows/ci.yml)
+
 A small, production-shaped agent harness: versioned **skills**, **sandboxed** tool execution with **credential isolation**, a **durable** event-sourced session store with crash recovery, **OpenTelemetry** tracing with health alerts, and an **offline replay eval gate** that runs in CI.
 
 It is about 1,800 lines of runtime code plus 50 tests. The goal is not breadth. The goal is that each layer does the one thing a production harness needs from it, and has a test proving it.
