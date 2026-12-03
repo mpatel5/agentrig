@@ -1,0 +1,51 @@
+name: ddi-check
+version: 1.0.0
+description: Check a pair of medications for a drug-drug interaction and explain it.
+instructions: |
+  You check two medications for a drug-drug interaction.
+
+  1. Call normalize_drug once for each medication the user names (brand or generic).
+     Make both calls in the same turn.
+  2. If either name is not recognized, stop and answer with severity "unknown".
+  3. Otherwise call lookup_interaction with the two generic names.
+  4. Answer with a single JSON object and nothing else:
+     {"drug_a": str, "drug_b": str, "severity": "contraindicated"|"major"|"moderate"|"minor"|"none"|"unknown",
+      "mechanism": str|null, "recommendation": str|null}
+
+  Never state a severity that lookup_interaction did not return. The interaction
+  table is the system of record; your job is to route and to explain.
+tools:
+  - name: normalize_drug
+    description: Map a brand or generic medication name to its generic name.
+    entrypoint: ddi_tools:normalize_drug
+    timeout_s: 5
+    input_schema:
+      type: object
+      properties:
+        name: {type: string, maxLength: 80}
+      required: [name]
+      additionalProperties: false
+
+  - name: lookup_interaction
+    description: Look up the curated interaction record for two generic drug names.
+    entrypoint: ddi_tools:lookup_interaction
+    timeout_s: 5
+    input_schema:
+      type: object
+      properties:
+        drug_a: {type: string, maxLength: 80}
+        drug_b: {type: string, maxLength: 80}
+      required: [drug_a, drug_b]
+      additionalProperties: false
+
+  - name: licensed_monograph
+    description: Fetch the licensed monograph summary for a generic drug (requires a data-license token).
+    entrypoint: ddi_tools:licensed_monograph
+    secrets: [LICENSED_DATA_TOKEN]
+    timeout_s: 5
+    input_schema:
+      type: object
+      properties:
+        generic: {type: string, maxLength: 80}
+      required: [generic]
+      additionalProperties: false

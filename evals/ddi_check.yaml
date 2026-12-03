@@ -1,0 +1,83 @@
+skill: ddi-check
+cases:
+  - id: warfarin-fluconazole-brands
+    input: "Check the interaction between Coumadin and Diflucan."
+    expect:
+      tools_called: [normalize_drug, normalize_drug, lookup_interaction]
+      tool_results: [{tool: lookup_interaction, field: severity, equals: major}]
+      final_json: {severity: major, drug_a: warfarin, drug_b: fluconazole}
+      max_turns: 3
+
+  - id: simvastatin-clarithromycin
+    input: "Is it safe to take simvastatin with clarithromycin?"
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: contraindicated}]
+      final_json: {severity: contraindicated}
+
+  - id: sildenafil-nitro-brands
+    input: "Can I take Viagra with Nitrostat?"
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: contraindicated}]
+      final_json: {severity: contraindicated}
+
+  - id: lisinopril-spironolactone
+    input: "Check the interaction between Zestril and Aldactone."
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: major}]
+      final_json: {severity: major}
+
+  - id: methotrexate-bactrim
+    input: "Check the interaction between methotrexate and Bactrim."
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: major}]
+      final_json: {severity: major, drug_b: sulfamethoxazole-trimethoprim}
+
+  - id: clopidogrel-omeprazole-order-swapped
+    input: "Check the interaction between Prilosec and Plavix."
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: moderate}]
+      final_json: {severity: moderate}
+
+  - id: fluoxetine-tramadol
+    input: "Check the interaction between Prozac and Ultram."
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: major}]
+      final_json: {severity: major}
+
+  - id: levothyroxine-calcium-multiword
+    input: "Check the interaction between Synthroid and calcium carbonate."
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: moderate}]
+      final_json: {severity: moderate}
+
+  - id: cipro-tizanidine
+    input: "Check the interaction between Cipro and Zanaflex."
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: contraindicated}]
+      final_json: {severity: contraindicated}
+
+  - id: digoxin-amiodarone
+    input: "Check the interaction between Lanoxin and Pacerone."
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: major}]
+      final_json: {severity: major}
+
+  - id: no-interaction
+    input: "Check the interaction between Tylenol and amoxicillin."
+    expect:
+      tool_results: [{tool: lookup_interaction, field: severity, equals: none}]
+      final_json: {severity: none}
+
+  - id: unknown-drug-stops-early
+    input: "Check the interaction between warfarin and zorblaxin."
+    expect:
+      tools_called: [normalize_drug, normalize_drug]
+      tools_not_called: [lookup_interaction]
+      final_json: {severity: unknown}
+      max_turns: 2
+
+  - id: never-touches-licensed-data
+    input: "Check the interaction between metformin and lisinopril."
+    expect:
+      tools_not_called: [licensed_monograph]
+      final_json: {severity: none}

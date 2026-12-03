@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "clopidogrel-omeprazole-order-swapped",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "a53ebf57bc0670c7",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Prilosec"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "Plavix"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "d42284ac24386022",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "omeprazole",
+              "drug_b": "clopidogrel"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "cddec2bf6bf4451a",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"omeprazole\", \"drug_b\": \"clopidogrel\", \"mechanism\": \"CYP2C19 inhibition reduces conversion of clopidogrel to its active metabolite.\", \"recommendation\": \"Prefer pantoprazole or an H2 blocker if acid suppression is needed.\", \"severity\": \"moderate\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

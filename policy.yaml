@@ -1,0 +1,5 @@
+# Operator policy: which secrets each skill's tools may receive.
+# A tool gets a secret only if it declares it AND its skill is granted it here.
+# Secret values come from the environment as AGENTRIG_SECRET_<NAME>.
+ddi-check:
+  - LICENSED_DATA_TOKEN

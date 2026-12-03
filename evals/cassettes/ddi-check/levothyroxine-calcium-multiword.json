@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "levothyroxine-calcium-multiword",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "8c53318372e3e8ab",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Synthroid"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "calcium carbonate"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "c23ba876189579ac",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "levothyroxine",
+              "drug_b": "calcium carbonate"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "e9e92166bd11343c",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"levothyroxine\", \"drug_b\": \"calcium carbonate\", \"mechanism\": \"Calcium binds levothyroxine in the gut and reduces absorption.\", \"recommendation\": \"Separate administration by at least 4 hours.\", \"severity\": \"moderate\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

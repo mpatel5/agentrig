@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "no-interaction",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "9c9952df13d60dd5",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Tylenol"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "amoxicillin"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "8076b784c5859415",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "acetaminophen",
+              "drug_b": "amoxicillin"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "82e6e2c6d5997b32",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"acetaminophen\", \"drug_b\": \"amoxicillin\", \"mechanism\": null, \"recommendation\": \"No interaction in the curated table.\", \"severity\": \"none\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

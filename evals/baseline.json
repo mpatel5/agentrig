@@ -1,0 +1,59 @@
+{
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "pass_rate": 1.0,
+  "cases": [
+    {
+      "id": "warfarin-fluconazole-brands",
+      "passed": true
+    },
+    {
+      "id": "simvastatin-clarithromycin",
+      "passed": true
+    },
+    {
+      "id": "sildenafil-nitro-brands",
+      "passed": true
+    },
+    {
+      "id": "lisinopril-spironolactone",
+      "passed": true
+    },
+    {
+      "id": "methotrexate-bactrim",
+      "passed": true
+    },
+    {
+      "id": "clopidogrel-omeprazole-order-swapped",
+      "passed": true
+    },
+    {
+      "id": "fluoxetine-tramadol",
+      "passed": true
+    },
+    {
+      "id": "levothyroxine-calcium-multiword",
+      "passed": true
+    },
+    {
+      "id": "cipro-tizanidine",
+      "passed": true
+    },
+    {
+      "id": "digoxin-amiodarone",
+      "passed": true
+    },
+    {
+      "id": "no-interaction",
+      "passed": true
+    },
+    {
+      "id": "unknown-drug-stops-early",
+      "passed": true
+    },
+    {
+      "id": "never-touches-licensed-data",
+      "passed": true
+    }
+  ]
+}

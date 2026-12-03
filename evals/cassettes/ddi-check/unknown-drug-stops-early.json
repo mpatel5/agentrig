@@ -1,0 +1,41 @@
+{
+  "backend": "reference",
+  "case": "unknown-drug-stops-early",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "a597c47a632d9f2b",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "warfarin"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "zorblaxin"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "ea154660ab1c9c0f",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"mechanism\": null, \"recommendation\": \"Drug not recognized; verify the name with a pharmacist.\", \"severity\": \"unknown\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

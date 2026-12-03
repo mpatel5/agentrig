@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "cipro-tizanidine",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "faff1b8839d1fdd9",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Cipro"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "Zanaflex"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "68111a02543f09e6",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "ciprofloxacin",
+              "drug_b": "tizanidine"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "7fc78a994e8f59df",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"ciprofloxacin\", \"drug_b\": \"tizanidine\", \"mechanism\": \"CYP1A2 inhibition markedly increases tizanidine exposure (hypotension, sedation).\", \"recommendation\": \"Do not combine.\", \"severity\": \"contraindicated\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

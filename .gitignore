@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.venv/
+.agentrig/
+eval-report.json
+.pytest_cache/
+.ruff_cache/

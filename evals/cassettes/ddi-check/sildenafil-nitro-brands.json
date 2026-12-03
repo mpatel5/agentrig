@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "sildenafil-nitro-brands",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "098f27ef0d6bf6db",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Viagra"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "Nitrostat"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "52afd7f44ffa8f44",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "sildenafil",
+              "drug_b": "nitroglycerin"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "8f84a59ba312d7ca",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"sildenafil\", \"drug_b\": \"nitroglycerin\", \"mechanism\": \"Additive cGMP-mediated vasodilation can cause severe hypotension.\", \"recommendation\": \"Do not combine.\", \"severity\": \"contraindicated\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

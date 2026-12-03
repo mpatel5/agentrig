@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "simvastatin-clarithromycin",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "eb16404191868112",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "simvastatin"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "clarithromycin"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "3ddcf7f24edecd1b",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "simvastatin",
+              "drug_b": "clarithromycin"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "d467b3d3084805f5",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"simvastatin\", \"drug_b\": \"clarithromycin\", \"mechanism\": \"Strong CYP3A4 inhibition sharply increases simvastatin exposure (myopathy, rhabdomyolysis).\", \"recommendation\": \"Do not combine; hold simvastatin during clarithromycin therapy.\", \"severity\": \"contraindicated\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

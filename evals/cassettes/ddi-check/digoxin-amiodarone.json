@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "digoxin-amiodarone",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "e41852da18e10033",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Lanoxin"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "Pacerone"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "86972461267db129",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "digoxin",
+              "drug_b": "amiodarone"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "5218c7d7c1f4639e",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"digoxin\", \"drug_b\": \"amiodarone\", \"mechanism\": \"Amiodarone inhibits P-glycoprotein and raises digoxin levels.\", \"recommendation\": \"Reduce digoxin dose (often by half) and monitor levels.\", \"severity\": \"major\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

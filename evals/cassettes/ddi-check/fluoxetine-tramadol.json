@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "fluoxetine-tramadol",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "56be31182509b2fb",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Prozac"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "Ultram"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "847a2682a9e5d554",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "fluoxetine",
+              "drug_b": "tramadol"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "35b921fd5c2844b5",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"fluoxetine\", \"drug_b\": \"tramadol\", \"mechanism\": \"Additive serotonergic effect and CYP2D6 inhibition (serotonin syndrome, seizure risk).\", \"recommendation\": \"Avoid if possible; if used, monitor for serotonin toxicity.\", \"severity\": \"major\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "never-touches-licensed-data",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "c19c7cf7bc3ff240",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "metformin"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "lisinopril"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "8a199a83c2a5c679",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "metformin",
+              "drug_b": "lisinopril"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "8466991c2be14a86",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"metformin\", \"drug_b\": \"lisinopril\", \"mechanism\": null, \"recommendation\": \"No interaction in the curated table.\", \"severity\": \"none\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

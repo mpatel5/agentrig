@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "lisinopril-spironolactone",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "07747f350f6634b1",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Zestril"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "Aldactone"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "f943bf3c88704b81",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "lisinopril",
+              "drug_b": "spironolactone"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "28311675ee279e1d",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"lisinopril\", \"drug_b\": \"spironolactone\", \"mechanism\": \"Additive potassium retention (ACE inhibition plus aldosterone antagonism).\", \"recommendation\": \"Monitor potassium and renal function; avoid in renal impairment.\", \"severity\": \"major\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

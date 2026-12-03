@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "methotrexate-bactrim",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "39fd0ce0acc17ff1",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "methotrexate"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "Bactrim"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "67a645d3a19406b0",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "methotrexate",
+              "drug_b": "sulfamethoxazole-trimethoprim"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "80176520d7140e9b",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"methotrexate\", \"drug_b\": \"sulfamethoxazole-trimethoprim\", \"mechanism\": \"Additive antifolate effect and reduced methotrexate renal clearance (bone marrow suppression).\", \"recommendation\": \"Avoid combination; use an alternative antibiotic.\", \"severity\": \"major\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}

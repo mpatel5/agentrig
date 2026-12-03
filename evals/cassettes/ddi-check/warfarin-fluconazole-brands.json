@@ -1,0 +1,59 @@
+{
+  "backend": "reference",
+  "case": "warfarin-fluconazole-brands",
+  "skill": "ddi-check",
+  "skill_version": "1.0.0",
+  "turns": [
+    {
+      "fingerprint": "86415202b90c03c0",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "name": "Coumadin"
+            },
+            "id": "call_1_0",
+            "name": "normalize_drug"
+          },
+          {
+            "arguments": {
+              "name": "Diflucan"
+            },
+            "id": "call_1_1",
+            "name": "normalize_drug"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "e765eed98b54eea9",
+      "response": {
+        "stop_reason": "tool_use",
+        "text": "",
+        "tool_calls": [
+          {
+            "arguments": {
+              "drug_a": "warfarin",
+              "drug_b": "fluconazole"
+            },
+            "id": "call_2_0",
+            "name": "lookup_interaction"
+          }
+        ],
+        "usage": {}
+      }
+    },
+    {
+      "fingerprint": "b9347ef14e76fac9",
+      "response": {
+        "stop_reason": "end_turn",
+        "text": "{\"drug_a\": \"warfarin\", \"drug_b\": \"fluconazole\", \"mechanism\": \"Fluconazole inhibits CYP2C9, reducing clearance of S-warfarin and raising INR.\", \"recommendation\": \"Avoid or reduce warfarin dose; monitor INR closely.\", \"severity\": \"major\"}",
+        "tool_calls": [],
+        "usage": {}
+      }
+    }
+  ]
+}
