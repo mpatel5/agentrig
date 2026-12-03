@@ -78,3 +78,18 @@ def test_jsonl_is_valid_json(tmp_path):
     provider.shutdown()
     lines = (tmp_path / "x.jsonl").read_text().splitlines()
     assert [json.loads(line)["name"] for line in lines] == ["b", "a"]
+
+
+async def test_print_steps_is_readable(skill, sandbox, store, silent_tracer):
+    import io
+
+    from agentrig.cli import print_steps
+
+    r = await Agent(ReferenceBackend(), skill, sandbox, store, tracer=silent_tracer).run(
+        "Check the interaction between Zocor and Biaxin."
+    )
+    buf = io.StringIO()
+    print_steps(store.events(r.session_id), out=buf)
+    text = buf.getvalue()
+    assert "YOU ASKED" in text and "normalize_drug(name='Zocor')" in text
+    assert "MODEL (turn 3) gives its final answer" in text and "contraindicated" in text

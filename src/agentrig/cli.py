@@ -36,6 +36,34 @@ def _common(p: argparse.ArgumentParser) -> None:
     p.add_argument("--traces", default=".agentrig/traces.jsonl")
 
 
+def _short(obj, limit: int = 110) -> str:
+    text = obj if isinstance(obj, str) else json.dumps(obj)
+    return text if len(text) <= limit else text[: limit - 3] + "..."
+
+
+def print_steps(events, out=sys.stdout) -> None:
+    """Print a session's event log as a readable back-and-forth."""
+    turn = 0
+    for ev in events:
+        p = ev.payload
+        if ev.type == "user_message":
+            print(f"\nYOU ASKED\n  {p['text']}", file=out)
+        elif ev.type == "model_response":
+            turn += 1
+            if p["tool_calls"]:
+                print(f"\nMODEL (turn {turn}) asks agentrig to run:", file=out)
+                for c in p["tool_calls"]:
+                    args = ", ".join(f"{k}={v!r}" for k, v in c["arguments"].items())
+                    print(f"  - {c['name']}({args})", file=out)
+            else:
+                print(f"\nMODEL (turn {turn}) gives its final answer:\n  {_short(p['text'], 400)}", file=out)
+        elif ev.type == "tool_finished":
+            if p["ok"]:
+                print(f"  agentrig ran {p['name']} in the sandbox ({p['duration_ms']:.0f} ms) -> {_short(p['content'])}", file=out)
+            else:
+                print(f"  agentrig refused/failed {p['name']}: {_short(p['error'])}", file=out)
+
+
 def cmd_run(a: argparse.Namespace) -> int:
     skill = discover(a.skills_dir)[a.skill]
     provider, tracer = setup_tracing(a.traces)
@@ -46,7 +74,11 @@ def cmd_run(a: argparse.Namespace) -> int:
         result = asyncio.run(agent.resume(a.resume) if a.resume else agent.run(a.input))
     finally:
         provider.shutdown()
-    print(result.final_text)
+    if a.show_steps:
+        print_steps(store.events(result.session_id))
+        print()
+    else:
+        print(result.final_text)
     print(f"\nsession {result.session_id} · {result.turns} turns · {len(result.tool_results)} tool calls", file=sys.stderr)
     return 0
 
@@ -108,8 +140,12 @@ def cmd_eval(a: argparse.Namespace) -> int:
 def cmd_sessions(a: argparse.Namespace) -> int:
     store = SessionStore(a.db)
     if a.session_id:
-        for ev in store.events(a.session_id):
-            print(f"{ev.seq:>3} {ev.type:<15} {json.dumps(ev.payload)[:160]}")
+        events = store.events(a.session_id)
+        if a.raw:
+            for ev in events:
+                print(f"{ev.seq:>3} {ev.type:<15} {json.dumps(ev.payload)[:160]}")
+        else:
+            print_steps(events)
     else:
         for s in store.list_sessions(a.limit):
             print(f"{s['id']}  {s['skill']:<12} {s['status']}")
@@ -140,6 +176,7 @@ def main(argv: list[str] | None = None) -> int:
     r.add_argument("--db", default=".agentrig/sessions.db")
     r.add_argument("--resume", metavar="SESSION_ID")
     r.add_argument("--max-turns", type=int, default=8)
+    r.add_argument("--show-steps", action="store_true", help="print each step of the back-and-forth")
     r.set_defaults(func=cmd_run)
 
     e = sub.add_parser("eval", help="run an eval suite (offline replay by default)")
@@ -162,6 +199,7 @@ def main(argv: list[str] | None = None) -> int:
     s.add_argument("session_id", nargs="?")
     s.add_argument("--db", default=".agentrig/sessions.db")
     s.add_argument("--limit", type=int, default=20)
+    s.add_argument("--raw", action="store_true", help="print raw events instead of readable steps")
     s.set_defaults(func=cmd_sessions)
 
     st = sub.add_parser("stats", help="tool/run health from traces; exit 1 if an alert fires")
