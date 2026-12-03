@@ -102,8 +102,9 @@ async def test_network_blocked_unless_declared(sandbox, probe_dir):
 def test_docker_command_isolation_flags(tmp_path):
     cmd = DockerSandbox().command(spec("echo"), {"AGENTRIG_SECRET_TOKEN": "s3cret-value"}, tmp_path, "n1")
     joined = " ".join(cmd)
-    for flag in ("--network none", "--read-only", "--cap-drop ALL", "no-new-privileges", "--user 65534:65534"):
+    for flag in ("--network none", "--read-only", "--cap-drop ALL", "no-new-privileges"):
         assert flag in joined
+    assert cmd[cmd.index("--user") + 1].split(":")[0] != "0"  # never root in the container
     assert "s3cret-value" not in joined  # secrets travel via the CLI's env, never argv
     assert "-e AGENTRIG_SECRET_TOKEN" in joined
 

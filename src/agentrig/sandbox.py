@@ -119,6 +119,15 @@ class DockerSandbox:
     pids_limit: int = 64
     cpus: float = 1.0
     docker_bin: str = "docker"
+    # Run as the caller's own non-root uid so the container can read the code it mounts
+    # (e.g. 0700 temp dirs); if the harness itself runs as root, drop to nobody.
+    user: str | None = None
+
+    def _user(self) -> str:
+        if self.user:
+            return self.user
+        uid, gid = os.getuid(), os.getgid()
+        return "65534:65534" if uid == 0 else f"{uid}:{gid}"
 
     def command(self, tool: ToolSpec, env: dict[str, str], skill_root: Path, name: str) -> list[str]:
         cmd = [
@@ -127,7 +136,7 @@ class DockerSandbox:
             "--read-only", "--tmpfs", "/tmp:rw,size=16m",
             "--memory", f"{self.memory_mb}m", "--pids-limit", str(self.pids_limit), "--cpus", str(self.cpus),
             "--cap-drop", "ALL", "--security-opt", "no-new-privileges",
-            "--user", "65534:65534", "--workdir", "/tmp",
+            "--user", self._user(), "--workdir", "/tmp",
             "-v", f"{PACKAGE_ROOT}:/opt/agentrig:ro",
             "-v", f"{skill_root}:/opt/skill:ro",
         ]
